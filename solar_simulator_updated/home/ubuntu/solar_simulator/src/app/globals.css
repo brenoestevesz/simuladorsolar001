@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #001A30;
+  --accent-color: #FF910D;
+  --text-color: #F5F5F5;
+}
+
+body {
+  background: linear-gradient(180deg, rgba(0,26,48,1) 0%, rgba(0,10,20,1) 100%); /* Degradê suave */
+  color: var(--text-color);
+  min-height: 100vh; /* Garante que o degradê cubra a tela toda */
+}
+
+/* Barra de progresso */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent-color);
+  transition: width 0.5s ease-in-out;
+}
+
+/* Animações e transições */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Componentes reutilizáveis */
+.container-center {
+  @apply w-full max-w-4xl mx-auto flex flex-col items-center justify-center;
+}
+
+.card {
+  @apply flex flex-col items-center p-6 bg-white/10 rounded-lg shadow-xl backdrop-blur-sm w-full mx-auto;
+  max-width: 600px; /* Limita a largura em desktop */
+}
+
+/* Responsividade para desktop */
+@media (min-width: 768px) {
+  .card {
+    @apply p-8;
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    @apply p-10;
+    max-width: 800px;
+  }
+}
+
+.btn-primary {
+  @apply px-6 py-3 rounded-full text-lg font-medium transition-all duration-300 ease-in-out;
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  min-width: 200px; /* Largura mínima para desktop */
+}
+
+.btn-primary:hover {
+  @apply brightness-110 transform scale-105;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-full text-lg font-medium transition-all duration-300 ease-in-out border-2 border-gray-500 hover:bg-gray-700;
+  color: var(--text-color);
+  min-width: 200px; /* Largura mínima para desktop */
+}
+
+.btn-secondary:hover {
+  @apply transform scale-105;
+}
+
+.tipo-imovel-option {
+  @apply flex flex-col items-center justify-center p-4 border-2 border-gray-600 rounded-lg cursor-pointer transition-all duration-200;
+  min-height: 120px; /* Altura mínima para melhor aparência */
+}
+
+.tipo-imovel-option.selected {
+  border-color: var(--accent-color);
+  background-color: rgba(255, 145, 13, 0.1);
+  @apply transform scale-105;
+}
+
+.tipo-imovel-option:hover:not(.selected) {
+  border-color: rgba(255, 145, 13, 0.5);
+  @apply transform scale-[1.02];
+}
+
+/* Dica informativa */
+.tip-box {
+  @apply mt-2 mb-4 p-3 bg-white/5 rounded-md text-sm italic;
+  border-left: 3px solid var(--accent-color);
+}
+
+/* Ícones de etapas */
+.step-icon {
+  @apply mr-2 inline-block;
+  color: var(--accent-color);
+}
+
+/* Estilos para inputs */
+input[type="range"] {
+  accent-color: var(--accent-color);
+  height: 8px; /* Altura maior para desktop */
+}
+
+input[type="text"],
+input[type="number"],
+input[type="tel"] {
+  @apply w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-300 ease-in-out;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-color);
+  font-size: 16px; /* Tamanho de fonte adequado */
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus {
+  border-color: var(--accent-color);
+  background-color: rgba(255, 255, 255, 0.1);
+  @apply ring-orange-500/50 transform scale-105;
+}
+
+/* Melhorias para desktop */
+@media (min-width: 1024px) {
+  .tipo-imovel-option {
+    min-height: 140px;
+    @apply p-6;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    @apply px-8 py-4 text-xl;
+    min-width: 250px;
+  }
+  
+  input[type="text"],
+  input[type="number"],
+  input[type="tel"] {
+    @apply px-6 py-4;
+    font-size: 18px;
+  }
+}
+
+/* Layout para telas muito grandes */
+@media (min-width: 1440px) {
+  .container-center {
+    max-width: 1200px;
+  }
+  
+  .card {
+    max-width: 900px;
+  }
+}
